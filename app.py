@@ -33,10 +33,14 @@ def city():
     #Grab corresponding city row from database
     cursor.execute("SELECT * FROM cities WHERE city_name = %s", (city_name,))
     row = cursor.fetchone()
+    if(row is None):
+        return render_template("bad_search.html")
+    cursor.execute("SELECT description FROM city_description WHERE city_id = %s", (row["city_id"],))
+    row2 = cursor.fetchone()
     cursor.close()
     connection.close()
     #Render city.html with fetched row
-    return render_template("city.html", city_data=row)
+    return render_template("city.html", city_data=row, city_desc=row2)
 
 # --- COMPARE CITIES PAGE ---
 @app.route("/compare")
