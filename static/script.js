@@ -16,7 +16,7 @@ const cityText = document.getElementById("city-text"); // Gets city description
 
 // --- BUTTONS ---// in compare_cities OVERVIEW; allows clicking through city descriptions
 const cityCounter = document.getElementById("city-counter");
-let currentCity = 1; // let allows you to change the value
+let currentCity = 1;
 
 // --- NEXT DESCRIPTION BUTTON: connected to compare ---
 const nextButton = document.getElementById("next-city");

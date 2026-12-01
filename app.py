@@ -137,7 +137,7 @@ def search_city():
 
     # Return error if city not found
     if row is None:
-        return jsonify({"error": "City not found"}), 404
+        return jsonify({"error": "The city selected is not in our database. Please select another city."}), 404
 
     # store city name for /city
     session["city_name"] = row["city_name"]
